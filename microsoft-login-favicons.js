@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Microsoft - Login Favicons
 // @namespace    http://tampermonkey.net/
-// @description  Microsoft - Adds a favicon logo per account based on the domain of the account.
-// @version      1.0
+// @description  Microsoft - Adds a favicon logo per account based on the domain of the account, order accounts alphabetically.
+// @version      1.1
 // @author       Ben Oeyen
 // @match        https://login.microsoftonline.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=microsoft.com
@@ -43,6 +43,11 @@
 
     // --- Loop over all table divs and apply logic ---
     function processTables() {
+        changeAccountOrderToAlphabetically();
+        changeAccountImageBasedOnEmailDomain();
+    }
+
+    function changeAccountImageBasedOnEmailDomain(){
         const tables = document.querySelectorAll("div.table");
 
         tables.forEach(tableDiv => {
@@ -54,6 +59,24 @@
                 setFaviconImage(tableDiv, emailSuffix);
             }
         });
+    }
+
+    function changeAccountOrderToAlphabetically(){
+        const container = document.getElementById("tilesHolder");
+        if (!container) return;
+        const accounts = Array.from(container.querySelectorAll('.tile-container'));
+
+        // Sort tiles inverse alphabetically by data-test-id (email)
+        accounts.sort((a, b) => {
+            const emailA =
+                a.querySelector('.row.tile .table')?.getAttribute('data-test-id')?.toLowerCase() || '';
+            const emailB =
+                b.querySelector('.row.tile .table')?.getAttribute('data-test-id')?.toLowerCase() || '';
+            return emailB.localeCompare(emailA);
+        });
+
+        // Prepend to facilitate alphabetical order and "use other account" tile to stay at the bottom.
+        accounts.forEach(account => container.prepend(account));
     }
 
     // --- Get email suffix from account email ---

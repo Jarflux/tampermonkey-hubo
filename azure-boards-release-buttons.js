@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Azure Boards - Release Copy Button
 // @namespace    https://tampermonkey.net/
-// @version      1.2
+// @version      1.3
 // @author       Ben Oeyen
 // @description  Azure Boards - Copy the release version and link to release pipeline to clipboard
 // @match        https://dev.azure.com/*
@@ -24,7 +24,8 @@
             const versionEl = row.querySelector('.artifact-version-container a, .artifact-version-container span');
             if (!versionEl) return;
             const versionText = versionEl.textContent.trim();
-            if ((!versionText.includes('-rc') && !versionText.includes('release')) || versionText.includes('-snapshot') || versionText.includes('develop')) return;
+
+            if (!isVersionAReleaseVersion(versionText)) return;
 
             const releaseLinkEl = row.querySelector('.active-release-name');
             if (!releaseLinkEl) return;
@@ -71,6 +72,19 @@
                 row.dataset.copyButtonAdded = 'true';
             }
         });
+    }
+
+    function isVersionAReleaseVersion(versionText){
+        if(versionText.includes('-snapshot') || versionText.includes('-SNAPSHOT')){
+            return false;
+        }
+        if( versionText.includes('-rc') || versionText.includes('release')){
+            return true;
+        }
+        if(versionText.endsWith('.0')){
+            return false
+        }
+        return true;
     }
 
     const observer = new MutationObserver(() => addButtons());

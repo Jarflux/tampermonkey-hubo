@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Azure Boards - Workitem Buttons
 // @namespace    https://tampermonkey.net/
-// @version      1.6
+// @version      1.7
 // @author       Ben Oeyen
 // @description  Azure Boards - Generate GIT branch, Commit message and Ticket Announcement and copy to clipboard, Order Discussions, Colorblind Mode
 // @match        https://dev.azure.com/*
@@ -137,10 +137,8 @@
     function addColorBlindButtonToBoardControls() {
         if (document.getElementById('tampermonkey-colorblind-btn')) return true;
 
-        console.log("Add ColorBlind Button");
         const controls = document.querySelector('.boards-tabs-header .bolt-header-commandbar .bolt-header-commandbar-button-group');
         if (!controls) return false;
-        console.log("Add ColorBlind Button- cont");
 
         const btn = addColorblindModeButton();
         const lastButton = controls.querySelector('.overflow-button-empty-div');
@@ -339,7 +337,6 @@
 
     function start() {
         const observer = new MutationObserver(() => {
-            console.log("mutation triggered");
             stopObserver();
             addColorBlindButtonToBoardControls();
             addButtonsToWorkItem();
@@ -369,7 +366,7 @@
             });
         }
 
-        observeAgain();
+        startObserver();
     }
 
     start();
