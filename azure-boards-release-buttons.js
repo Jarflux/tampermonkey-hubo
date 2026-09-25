@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         Azure Boards - Release Copy Button
 // @namespace    https://tampermonkey.net/
-// @version      1.4
+// @version      1.5
 // @author       Ben Oeyen
 // @description  Azure Boards - Copy the release version and link to release pipeline to clipboard
-// @match        https://dev.azure.com/hubo-be/Development/_build?definitionId=*
+// @match        https://dev.azure.com/hubo-be/Development/_build*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=https://az-icons.com/
 // @downloadURL  https://github.com/Jarflux/tampermonkey-hubo/raw/master/azure-boards-release-buttons.js
 // @updateURL    https://github.com/Jarflux/tampermonkey-hubo/raw/master/azure-boards-release-buttons.js
@@ -19,7 +19,7 @@
         const runLink = row.querySelector('td[data-column-index="0"] a.bolt-table-link');
         const title = runLink.textContent.trim();
         const href = runLink.href;
-        const match = title.match(/^#.+?_(.+)$/);
+        const match = title.match(/^#.+?_(.+)\.(.+)$/);
         const version = match[1];
 
         console.log("Version Found:" + version );
@@ -88,9 +88,23 @@
         return true;
     }
 
+    function isDeployPipelinesView() {
+        const breadcrumb = document.querySelector('.bolt-breadcrumb[aria-label="Breadcrumb Item"]');
+
+        if (!breadcrumb) {
+            return false;
+        }
+
+        return breadcrumb.textContent.includes('1_Deploy');
+    }
+
     function addButtons() {
-        const rows = document.querySelectorAll('tr.bolt-table-row');
-        rows.forEach(processRow);
+        if(isDeployPipelinesView()){
+            const rows = document.querySelectorAll('tr.bolt-table-row');
+            rows.forEach(processRow);
+        }else{
+            console.log("Not showing release copy buttons as this page is not a deploy pipeline")
+        }
     }
 
     const observer = new MutationObserver(() => addButtons());
