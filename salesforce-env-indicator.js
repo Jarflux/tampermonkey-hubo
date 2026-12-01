@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Salesforce - Environment Indicator Bar
 // @namespace    https://tampermonkey.net/
-// @version      1.1
+// @version      1.2
 // @author       Ben Oeyen
 // @description  Salesforce - Adds a configurable environment indicator bar per URL
 // @match        https://huboforce--uat.sandbox.my.salesforce.com/*
