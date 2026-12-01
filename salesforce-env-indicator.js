@@ -22,9 +22,11 @@
      * `match` can be a string or RegExp
      * `color` is the environment color
      */
+
+    //https://huboforce--uatfull.sandbox.lightning.force.com/lightning/o/Account/list?filterName=AllAccounts
     const ENVIRONMENTS = [
         {
-            match: /https:\/\/huboforce--uat./,
+            match: /https:\/\/huboforce--uatfull./,
             color: 'deeppink',
             label: 'UAT',
         },
