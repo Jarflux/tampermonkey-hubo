@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Salesforce - Environment Indicator Bar
 // @namespace    https://tampermonkey.net/
-// @version      1.3
+// @version      1.4
 // @author       Ben Oeyen
 // @description  Salesforce - Adds a configurable environment indicator bar per URL
 // @match        https://huboforce--uat.sandbox.my.salesforce.com/*
@@ -25,7 +25,6 @@
      * `color` is the environment color
      */
 
-    //https://huboforce--uatfull.sandbox.lightning.force.com/lightning/o/Account/list?filterName=AllAccounts
     const ENVIRONMENTS = [
         {
             match: /https:\/\/huboforce--uatfull./,
